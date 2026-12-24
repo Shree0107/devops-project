@@ -1,4 +1,5 @@
-write email in <Your gmail> and app pass in <Your App pass>  in the below code
+# Copy this file to monitoring/alertmanager.yml, then replace every value in angle brackets.
+# Git ignores the copy, so the Gmail app password is never committed.
 
 global:
   smtp_smarthost: "smtp.gmail.com:587"

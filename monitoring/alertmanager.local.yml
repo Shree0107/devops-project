@@ -1,0 +1,6 @@
+# Default for local runs. Alerts appear in the Alertmanager page and no email is sent.
+route:
+  receiver: local
+  group_by: ["alertname"]
+receivers:
+  - name: local
