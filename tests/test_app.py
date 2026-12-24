@@ -62,3 +62,21 @@ def test_add_invalid_types(client):
     response = client.post("/add", json={"a": "hello", "b": "world"})
     assert response.status_code == 400
     assert "error" in response.get_json()
+
+@pytest.mark.parametrize("value, expected", [("dummy-value", True), (None, False)])
+def test_secret_test_reports_presence_only(client, monkeypatch, value, expected):
+    """GET /secret-test says if API_KEY is set and never returns its value."""
+    if value is None:
+        monkeypatch.delenv("API_KEY", raising=False)
+    else:
+        monkeypatch.setenv("API_KEY", value)
+    response = client.get("/secret-test")
+    assert response.status_code == 200
+    assert response.get_json() == {"api_key_loaded": expected}
+
+def test_metrics_are_exposed(client):
+    """GET /metrics returns the request metrics used by the alert rules."""
+    client.get("/health")
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert b"flask_http_request_total" in response.data

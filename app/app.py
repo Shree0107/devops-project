@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, request
 from prometheus_flask_exporter import PrometheusMetrics
 import os
-os.environ.get("API_KEY")
+
 app = Flask(__name__)
 
 # This single line adds /metrics endpoint automatically
@@ -45,7 +45,3 @@ def add():
         return jsonify({"result": result}), 200
     except (TypeError, ValueError):
         return jsonify({"error": "Fields must be numbers"}), 400
-
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8080))
-    app.run(host="0.0.0.0", port=port, debug=False)
