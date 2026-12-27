@@ -80,14 +80,14 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install checkov==3.4.16
-      # Terraform joins this list when the new AWS code replaces the old one.
       - name: Scan, and fail if a file type was skipped
         shell: bash # stops on a failed scan even though the output goes through tee
         run: |
-          checkov -d . --framework dockerfile github_actions --compact --quiet | tee checkov.txt
-          # Checkov silently ignores a workflow that its schema does not understand.
+          checkov -d . --framework dockerfile github_actions terraform --compact --quiet | tee checkov.txt
+          # Checkov silently ignores a file that it does not understand.
           grep -q "dockerfile scan results" checkov.txt
           grep -q "github_actions scan results" checkov.txt
+          grep -q "terraform scan results" checkov.txt
 
   image:
     name: Image build and scan (Trivy)
