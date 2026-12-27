@@ -46,12 +46,13 @@ Use Command Prompt from the project folder.
 **1. Connect to the right AWS account**
 
 ```bat
-aws configure --profile devops
+aws configure set region eu-west-3 --profile devops
+aws login --remote --profile devops
 set AWS_PROFILE=devops
 aws sts get-caller-identity
 ```
 
-Check the account number before you continue. Never use the root user for this.
+Open the link in a private browser window and sign in as an IAM user. This gives temporary access, so no key is saved on your computer. Check the account number before you continue. The answer must not end in `:root`.
 
 **2. Check for an older GitHub connection**
 
@@ -73,7 +74,7 @@ terraform -chdir=infra/bootstrap plan
 terraform -chdir=infra/bootstrap apply
 ```
 
-The plan should show 13 resources to add, or 12 if you imported the provider. Keep the file `infra/bootstrap/terraform.tfstate`, because Git ignores it.
+The plan should show 13 resources to add. If you imported the provider, it shows 12 to add and 1 to change. Keep the file `infra/bootstrap/terraform.tfstate`, because Git ignores it.
 
 **4. Add the repository secrets in GitHub**
 
@@ -88,7 +89,7 @@ Open Settings, then Secrets and variables, then Actions.
 
 **5. Create the environments `dev` and `prod`**
 
-Open Settings, then Environments. In each one, add yourself as a required reviewer, allow only the `main` branch, and add the secret `AWS_APPLY_ROLE_ARN` with the matching output.
+Open Settings, then Environments. In each one, add yourself as a required reviewer, leave **Prevent self-review** unticked, allow only the `main` branch, and add the secret `AWS_APPLY_ROLE_ARN` with the matching output.
 
 **6. Turn on the plans**
 
